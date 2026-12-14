@@ -1,0 +1,4 @@
+# Hashes commit to stored bytes, including LF endings.
+* -text
+*.xz -diff
+*.pdf -diff
