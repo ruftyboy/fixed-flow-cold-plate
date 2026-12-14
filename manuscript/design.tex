@@ -1,0 +1,225 @@
+\newpage
+\sect{A necessary thermal cost for every design}\label{sec:weak}
+\subt{Energy, traces and a signed test}
+Let \(\Omega\) be the plate including water, and \(\mathcal V\subset H^1(\Omega)\) the space of functions with zero trace on \(\wet\). In SI coordinates the weak equation is
+\begin{equation}\label{eq:weak}
+ \mathcal A(u,v):=\int_\Omega k\grad u\cdot\grad v+
+ \int_\Omega\beta u_y v=F(v),\qquad F(v)=\int_{\base}q_bv,\quad v\in\mathcal V.
+\end{equation}
+The common space enforces temperature continuity. Integration by parts recovers continuity of conductive flux, since drift is tangential to every internal interface. The coefficient \(\beta\) is nonnegative, bounded and independent of \(y\). Its quadratic term is \(\frac12\int_{\out}\beta v^2\). The Dirichlet patch has positive area. Poincaré and the trace inequality therefore give coercivity, boundedness and uniqueness by Lax--Milgram. Testing with \(\min(u,0)\) shows \(u\ge0\). The functional \(F\) is nonzero and \(F(u)>0\). As \(q_b\) is bounded and nonnegative, both base observables are strictly positive. They are finite. In a layer of thickness strictly less than \(0.35\) mm above the base the equation is harmonic with smooth base flux. Even reflection at the insulated sides gives locally Lipschitz Neumann data through the base edges and corners. Local boundary regularity gives a continuous base trace.
+
+From here to the reference bound, \(W=32\) and \(q_b=W/L^2\). Define the paired fields
+\[
+ X=(\sqrt k\,\grad u,\sqrt{\beta/2}\,u_o),\qquad
+ Y(v)=(\sqrt k\,\grad v,\sqrt{2\beta}\,v_o)
+\]
+in the direct sum of volume and outlet \(L^2\) spaces. A subscript \(o\) means outlet trace. Then \(\norm X^2=W M_4\), and axial integration by parts gives
+\begin{equation}\label{eq:sign}
+ (X,Y(v))=F(v)+\int_\Omega\beta u\,v_y.
+\end{equation}
+Let \(\Omega_+\) start at an axial cut \(\sigma\), with the preceding region called the inlet layer. Require \(v_y\ge0\) in the upstream liquid. Suppose a current \(J\), supported downstream, satisfies for every \(z\in H^1(\Omega)\)
+\begin{equation}\label{eq:current}
+ \int_\Omega J\cdot\grad z=\int_{\Omega_+}\beta z\,v_y .
+\end{equation}
+With \(Y_c=Y(v)-(J/\sqrt{k},0)\), equation~\eqref{eq:sign} gives \((X,Y_c)\ge F(v)\). No estimate of the absolute value of the downstream work has entered. Testing \eqref{eq:current} with \(v\) gives the identity
+\begin{equation}\label{eq:Y}
+ \norm{Y_c}^2=\int_\Omega k|\grad v|^2+
+ \int_{\rm water\ section}\beta(v_{\sigma}^2+v_o^2)+\int_{\Omega_+}\frac{|J|^2}{k}.
+\end{equation}
+The two positive endpoint squares replace the cross term and twice the outlet square. This sign is essential to conserving the heat-current budget.
+
+\newpage
+\subt{Hydraulics and a common trace}\label{sec:conductance}
+Here \(A\) is one duct area in \(\mm^2\), \(t\ge1\) its long-to-short side ratio and \((X_1,X_2)\in D=(0,1)^2\) the long and short coordinates normalized to unit length. Let
+\[
+ H_t=-t^{-1}\partial_{11}-t\partial_{22},\qquad
+ \ut=H_t^{-1}1\ \text{with zero wall trace},\qquad
+ g(t)=\int_D\ut,\qquad G_i=A^2g(t).
+\]
+The Poisson torsion function in \(\mm^2\) is \(A\ut\), so \(G_i\) is its integral in \(\mm^4\). With \(G_\Sigma=\sum_iG_i\) the exact head is \(\Delta p=\mu LQ/(10^{-12}G_\Sigma)\). The hydraulic ratio is \(\Gref/G_\Sigma\) in every load. Section~\ref{sec:ref} proves
+\[
+ \Glo=0.31572805 < \Gref < 0.315729=\Ghi\qquad(\mm^4).
+\]
+The capacity measure of each section for load 4 is exactly
+\begin{equation}\label{eq:cap}
+ \beta\dd A_{\rm SI}=C\ut\dd X_1\dd X_2,\qquad
+ C=\frac{B A^2}{G_\Sigma},\qquad B=997\cdot4182\cdot\frac{0.065}{60000}.
+\end{equation}
+For \(r_p\le p\), use \(C\le BpA^2/\Glo\). All squared costs in \eqref{eq:Y} have nonnegative constant, linear or quadratic dependence on this same multiplier once the test has been fixed. The physical flow is never replaced in the weak equation.
+
+Set \(R=0.225\), \(\sigma=3R/2=0.3375\) in mm, and \(\ell=(24-\sigma)/1000\) m. Write \(s=(y_{\rm mm}-\sigma)/(24-\sigma)\) downstream. Choose a continuous piecewise affine scalar \(w(s)\) common to the entire metal, with \(w_0=w(0)>0\). In each liquid section use a different continuous piecewise affine profile in \(s\)
+\begin{equation}\label{eq:profile}
+ P(s)=w(s)+\sum_{i,j}p_{ij}(s)e_i(X_1)e_j(X_2),
+ \qquad e_i(X)=\sqrt2\sin(i\pi X).
+\end{equation}
+All indices are positive and odd. The notation \(P_a\) means \(P(a)\) within this proof. A correction below ensures
+\begin{equation}\label{eq:balance}
+ P_0\ge0,\qquad M(0)=M(1),\qquad M(s)=\int_D\ut P(s).
+\end{equation}
+The moment equality makes \eqref{eq:current} possible separately in each return column. Sine traces vanish at all walls. Extending upstream as described next leaves the base load equal to \(F(v)=W\bar w\), where
+\[
+ \bar w=\big(\sigma w_0+1000\ell\int_0^1 w\big)/24>0,\quad
+ p_s=\frac{\ks(44.4-8.64)10^{-6}}{\ell}\int_0^1|w'|^2 .
+\]
+Here \(p_s\) is the common downstream metal cost in W/K.
+
+\newpage
+\subt{An admissible guard at a mixed inlet}\label{sec:guard}
+The wet inlet meets an insulated metal boundary. A discontinuous unit inlet trace would have infinite energy. We construct a finite-energy test with an explicit perimeter price. In this subsection use millimetres for distances unless indicated. Write \(a\) for the inward distance to the nearest wall in liquid and the distance to the closed transverse rectangle in metal. Put
+\[
+ r=\sqrt{a^2+y^2},\quad \lambda=1/26,\quad m=\min(1,(r/R)^\lambda),
+ \qquad
+ h(a,y)=\frac{2}{\pi}\arg\sinh\!\left(\frac{\pi(a+\mathrm i y)}{2\sigma}\right)
+\]
+for \(0<y<\sigma\), with \(h=1\) for \(y\ge\sigma\). In metal set \(v=w_0m\) up to the cut, using \(m=1\) outside the guards. The dry guards have disjoint interiors by the \(2R\) spacing. They fit inside the exterior clearances and avoid the heated face. In water set \(v=P_0 g_c\) with \(g_c=mh\). The first-quadrant argument has \(h(0,y)=1,\ h(a,0)=0,\ 0\le h\le1,\ h_y\ge0\). Thus the traces match at the walls and the cut. In particular \(v_y\ge0\) upstream in water. The gradient singularity \(O(r^{\lambda-1})\) is square integrable by the bounded level perimeters, including at the vertices.
+
+\begin{lemma}[Inlet cost]\label{lem:guard}
+Write \(\pen\) for the perimeter in mm and \(V_0\ge\norm{P_0}_\infty\). The entire upstream contribution per duct in W/K is at most
+\begin{align}
+ E_{\rm in}={}&w_0^2(0.01012\pen+0.00034)
+ +\frac{\kw\lambda\pi\pen}{2000}(V_0^2-w_0^2)_+\notag\\
+ &+\frac{\kw\sigma}{1000}\ip{P_0-w_0}{H_t(P_0-w_0)}
+ +\frac{\kw A}{1000\sigma}\norm{P_0}_{L^2(D)}^2 .\label{eq:in}
+\end{align}
+\end{lemma}
+\noindent\emph{Proof.}
+For this calculation only, take all lengths and perimeter in metres. The dry contribution divided by \(w_0^2\) is bounded by
+\[
+ \ks\int_0^R\int_0^{\pi/2}
+ \frac{\lambda^2}{r^2}(r/R)^{2\lambda}(\pen+2\pi r\cos\theta)r\dd\theta\dd r
+ =\ks\left(\frac{\pi\lambda\pen}{4}+
+ \frac{2\pi\lambda^2R}{1+2\lambda}\right).
+\]
+The offset perimeter \(\pen+2\pi a\) accounts for all four exterior corners. For the water write \(f=P_0\) pulled back to physical coordinates. The identity
+\[
+ |\grad(fg_c)|^2=g_c^2|\grad f|^2+\grad g_c\cdot\grad(g_cf^2)
+\]
+bounds the first term by the transverse form in \eqref{eq:in}. For the second we retain the sign of the interior Laplacian.
+
+\newpage
+\lead{Sign within sectors}
+Write \(\alpha=\pi a/(2\sigma)\), \(\zeta=\pi y/(2\sigma)\). The function \(h\) is harmonic off the nearest-wall ties. Since
+\[
+ \tan(\pi h/2)=\tan\zeta/\tanh\alpha
+\]
+increases along rays by monotonicity of \(\tan\zeta/\zeta\) and \(\alpha/\tanh\alpha\), we have \(h_r\ge0\). Where \(r<R\), \(\Delta r^\lambda=\lambda^2 r^{\lambda-2}\) in the two active coordinates. It follows that \(\Delta g_c\ge0\) away from ties and cuts.
+
+\lead{Sign at ties}
+The inward distance is concave as the minimum of four affine functions. Its singular Laplacian on tie planes is nonpositive. We need \((g_c)_a\le0\). Outside \(r<R\) this follows directly from \(h_a\le0\). Inside, both angles are at most \(\pi/3\), so
+\[
+ \frac{\sin\zeta}{\zeta}\ge\frac45,\qquad \cos\zeta\ge\frac12,\qquad
+ \frac{\sinh\alpha}{\alpha}\le\cosh\alpha\le\frac53 .
+\]
+Consequently
+\begin{align*}
+ -h_a&=\frac{\sin\zeta\cos\zeta}
+ {\sigma(\sinh^2\alpha+\sin^2\zeta)}
+ \ge\frac{2}{\pi}\frac25\frac9{25}\frac{y}{r^2},\\
+ h&\le\frac{2}{\pi}\frac{10}{3}\frac{y}{a}.
+\end{align*}
+The second estimate uses \(\tan\zeta/\zeta\le2\) and \(\alpha/\tanh\alpha\le5/3\). Since \((2/5)(9/25)>\lambda(10/3)\), the derivative of \(m\) is covered and the tie contribution to \(\Delta g_c\) is nonnegative.
+
+\lead{Remaining boundary work}
+After integration by parts against \(g_cf^2\), the excised \(r=\eps\) boundary costs \(O(\eps^{2\lambda})\). The jump at \(r=R\) costs at most \(\pi\lambda\pen V_0^2/2\) before conductivity, by the inward level perimeter. The jump at \(y=\sigma\) costs at most \(\int f^2/\sigma\) over the section since \(h_y(\sigma-)=\tanh\alpha/\sigma\). The wet inlet term vanishes. The wall price per unit perimeter and per \(w_0^2\) is bounded by
+\begin{align*}
+ &\int_0^\sigma\min(1,(y/R)^{2\lambda})
+ \frac{\cot(\pi y/(2\sigma))}{\sigma}\dd y\\
+ &\hspace{12mm}\le\frac1{\pi\lambda}+\frac2\pi\log(\sigma/R)
+ -\frac{\pi}{6}\left(\frac12-\frac{\lambda(R/\sigma)^2}{2\lambda+2}\right).
+\end{align*}
+Indeed \(x\cot x\le1-x^2/3\) follows by differentiating \((1-x^2/3)\sin x-x\cos x\). Restoring conductivities and mm gives \eqref{eq:in}. The rational checks in \code{constants} use the odd 19-term upper for \(\log(3/2)\), a positive-series bound for \(\cosh(\pi/3)\), and a bracket on \(\pi\).\hfill\(\square\)
+
+\newpage
+\sect{A conservative correction and a second test}\label{sec:returns}
+\subt{Liquid source and axial return}
+All formulas in this section use the balanced profile of \eqref{eq:balance}. Set
+\[
+ q=\ut P_s,\qquad m=\int_D q=M'(s),\qquad \phi=H_t^{-1}q .
+\]
+In the unit-square coordinates the transverse current \(j=(t^{-1}\phi_1,t\phi_2)\) has action, at fixed \(s\),
+\[
+ \int_D j\cdot\grad_X z=\int_D qz-\int_{\partial D}h z,\qquad h=-j\cdot n.
+\]
+This is the elementary Dirichlet current. Its conormal series is controlled in Section~\ref{sec:enclosure}. The normalized action is multiplied by \(C\dd s\). In physical metres, for section side lengths \(a_1,a_2\), the component is \(J_i=C a_i j_i/(\ell a_1a_2)\). For this current the liquid cost is
+\begin{equation}\label{eq:wetprice}
+ \frac{C^2}{\kw\ell}\int_0^1\!\!\int_D(tj_1^2+j_2^2/t)
+ =\frac{C^2}{\kw\ell}\int_0^1\ip q{H_t^{-1}q}\dd s .
+\end{equation}
+The left side also applies to the interpolated current used below. The downstream diffusion of \(P\) in \eqref{eq:Y} costs
+\[
+ \kw\ell\int_0^1\sum_{ij}K_{ij}p_{ij}^2\dd s+
+ \frac{\kw A10^{-6}}{\ell}\int_0^1\norm{P_s}_2^2\dd s,
+ \qquad K_{ij}=\pi^2(i^2/t+j^2t).
+\]
+Here and below section norms use Lebesgue measure on \(D\) unless specified.
+
+\lead{Metal column}
+For each duct of width \(w_d\) and depth \(d\) in mm, take its full-height enclosing column of width \(w_d+2b\), \(b=0.225\), excluding the liquid. Different columns have disjoint interiors. Split at the liquid midplanes. For the upper pair set \(z_*=0.30\), for the lower \(z_*=1.55-d\). Each quadrant has metal area
+\[
+ S_*=(w_d/2+b)(d/2+z_*)-A/4\quad(\mm^2).
+\]
+Assign fractions \(r=f_*\) and \(1-f_*\) to the upper and lower pairs, respectively. Within either pair set \(\gamma=r/(2S_*)\). Choose the axial current in SI units as \(10^6 C\gamma[M(0)-M(s)]\). It vanishes at both ends by \eqref{eq:balance}. Integration by parts in \(s\) gives volume action \(+C\gamma m\) in transverse mm coordinates. Its energy cost is
+\begin{equation}\label{eq:axial}
+ \frac{10^6 C^2\ell}{\ks}\sum_{\text{quadrants}}\gamma^2 S_*
+ \int_0^1 (M-M(0))^2\dd s .
+\end{equation}
+
+\newpage
+\subt{Closing the current in metal}
+It remains to cancel the conormal terms of the water and the axial volume action. Use mm for transverse coordinates. Write the physical transverse metal current as \(10^3 C j/\ell\), so its weak action uses \(Cj\) in those coordinates.
+
+On a half strip of full side length \(v\) and thickness \(a\), let \(0\le x\le v/2\) run from the middle towards the corner, and \(0\le n\le a\) from liquid to exterior. By symmetry the flux density from the square solution is \(H(x)=h(1/2-x/v)/v\). Put
+\begin{align}
+ j_n&=-H(x)(1-n/a),\qquad j_x=-D_F(x)/a,\label{eq:strip}\\
+ D_F(x)&=j_0m+\int_0^x H(\xi)\dd\xi-\gamma ma x.\notag
+\end{align}
+Use \((v,a,j_0)=(w_d,z_*,0)\) on the horizontal strip and
+\((d,b,(r-1/2)/2)\) on the vertical strip. Then \(\operatorname{div} j=\gamma m\) and the inner normal trace on the metal is \(H(x)\). The two vertical midline currents match since the two values of \(j_0\) are opposite. The horizontal midline has zero normal current.
+
+At the outer corner let \(D_h,D_v\) be the end values from the horizontal and vertical strips. Odd sine modes in \eqref{eq:profile} make the field symmetric in both midplanes, so each quadrant receives \(m/4\) from the liquid. Consequently
+\[
+ D_h+D_v=m/4+(r-1/2)m/2-\gamma m(z_*w_d/2+bd/2)
+          =\gamma m b z_* .
+\]
+Linearly continue \(-D_h/z_*\) to zero across width \(b\) and \(-D_v/b\) to zero across height \(z_*\). Their joint divergence is \(\gamma m\) and their incoming traces match. The metal transverse action therefore cancels the liquid boundary term and the axial metal volume term exactly. All exterior normal components vanish. On summation the identity \eqref{eq:current} follows, including through the axial cut. Piecewise affine \(P\) can give jumps of a transverse component along \(s\). Such jumps are tangential to the cut.
+
+The transverse metal price is \(C^2/(\ks\ell)\) times the integral over \(s\) of the sum of
+\begin{equation}\label{eq:dryprice}
+ \int_0^{v/2}\left(\frac{a H^2}{3}+\frac{D_F^2}{a}\right)\dd x
+ \quad\text{per strip},\qquad
+ \frac{bD_h^2}{3z_*}+\frac{z_*D_v^2}{3b}
+ \quad\text{per corner}.
+\end{equation}
+The factors \(1/3\) are the mean squares of linear tapers. Adding the two endpoint terms \(C\int_D\ut(P_0^2+P_1^2)\), both liquid diffusion terms, \eqref{eq:in}, \eqref{eq:wetprice}, \eqref{eq:axial} and \eqref{eq:dryprice} defines an upper \(E_i\) for one duct's full cost. Thus \(\norm{Y_c}^2\le p_s+\sum_i E_i\) without any assumption of thermally independent ducts.
+
+\newpage
+\subt{An orthogonal contribution from the solid floor}\label{sec:floor}
+Use mm here, with \(L_b=24\), \(h=0.35\), \(q_f=0.4\), \(d_0=\sigma-R\). Let \(c(y)\) vanish up to \(R\), rise linearly to one at \(\sigma\), then stay one. Its mean, mean square and mean squared derivative are
+\[
+ c_1=1-(R+d_0/2)/L_b,\quad c_2=1-(R+2d_0/3)/L_b,\quad c_3=1/(L_b d_0).
+\]
+Let \(D_x\) be the union of the \(x\)-projections of ducts deeper than \(0.8\) mm, with \(|D_x|\le8.64/0.8\). Put \(B_f(x)=1-\exp[-\dist(x,D_x)/s_0]\), \(s_0=0.425\), or \(B_f=1\) for an empty union. Set
+\[
+ b_f=c(y)\{\mu_f(h-z)_++\eta B_f(x)[h+q_f-\max(h,z)]_+\}.
+\]
+It vanishes in water since every duct entering the added layer has depth greater than \(0.8\). Let \(b_T=10^{-3}W b_f/(\ks L^2)\), with \(L\) in metres. Then \(Y(b_T)\perp Y_c\). Indeed \eqref{eq:current} pairs \(b_T\) to zero. The first test is constant in the metal where \(c\) varies and its downstream gradient is axial where \(c\) is constant. The dry guard ends at \(R\). Also \((X,Y(b_T))=F(b_T)\).
+
+Bessel's inequality and \(2(X,Y)-\norm Y^2\le\norm{\operatorname{proj}_{Y}X}^2\) for the second direction give
+\begin{equation}\label{eq:master}
+ M_4\ge\frac{32\bar w^2}{p_s+\sum_i E_i}+T_b,\qquad
+ T_b=\frac{2F(b_T)-\norm{Y(b_T)}^2}{W}.
+\end{equation}
+Write \(\langle\cdot\rangle_x\) for the mean over \(x\). Integrating the two linear depth pieces gives \(T_b\), in units of \(32000/(\ks L_b^2)\), as
+\begin{align*}
+ &2c_1h\mu_f-h(c_2+c_3h^2/3)\mu_f^2+2q_f a_f\eta\langle B_f\rangle_x\\
+ &\hspace{12mm}-q_f d_f\eta^2\langle B_f^2+\gamma_f|B_f'|^2\rangle_x,\\
+ &a_f=c_1-c_3\mu_f h^2/2,\quad d_f=c_2+c_3q_f(h+q_f/3),\quad
+ \gamma_f=c_2q_f(h+q_f/3)/d_f .
+\end{align*}
+Take \(\mu_f=c_1/(c_2+c_3 h^2/3)\) and \(\eta=a_f/d_f\), or omit the addition using \(\eta=0\). Since \(\gamma_f\le s_0^2\), the integral of \((1-B_f)^2+\gamma_f|B_f'|^2\) is at most \(|D_x|+2Ns_0\). Outside the union, each exposed side costs at most \(\int_0^\infty2e^{-2x/s_0}\dd x=s_0\). Thus the usable floor term is
+\begin{equation}\label{eq:floor}
+ T_b\ge \frac{32000}{\ks L_b^2}
+ \left[h c_1\mu_f+\frac{q_f a_f^2}{d_f}
+ \left(1-\frac{8.64/0.8+2Ns_0}{L_b}\right)_+\right].
+\end{equation}
+The first term alone already exceeds \(0.11342331\) K.

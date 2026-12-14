@@ -1,0 +1,170 @@
+\newpage
+\sect{An independent upper bound for U8}\label{sec:ref}
+\subt{One skew test on the half pitch}
+Reflection about each duct centre and the planes halfway between adjacent centres reduces uniform U8 to \(0<x<0.0015\) m. The half duct occupies \(0.0009<x<0.0015\), \(0.00065<z<0.00155\) m. There are sixteen copies and the applied power on this cell is \(2\) W. Even extension of the cell solution satisfies the full weak equation by adding the reflected test restrictions, so uniqueness proves the reduction. Use \(F\) and \(\mathcal A\) now on this cell. Let \(S=(\mathcal A+\mathcal A^*)/2\), \(K=(\mathcal A-\mathcal A^*)/2\), understood as operators from \(\mathcal V\) to its dual. Then
+\[
+ S(v,v)=\int k|\grad v|^2+\tfrac12\int_{\out}\beta v_o^2,\qquad
+ \norm d_{S^*}^2=\ip d{S^{-1}d}.
+\]
+\begin{lemma}[Reference comparison]
+For any conforming \(q\),
+\begin{equation}\label{eq:skew}
+ 2 M_4^*=F(u)\le S(q,q)+\norm{F-Kq}_{S^*}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substitute \(F=Su+Ku\). The right side minus \(F(u)\) is
+\(\norm{Sq+K(u-q)}_{S^*}^2\), since \(\ip{K(u-q)}{u-q}=0\).
+\end{proof}
+Let \(q_0\) be the conforming trilinear interpolant of the supplied binary samples on a \(141\times71\times40\) nodal grid in \(y,z,x\). Its wet inlet values are exactly zero. Use \(q=q_0+\alpha T\) with the supplied amplitude \(\alpha\) and a compact rim correction \(T\) given below. Let \(r\) be a bilinear outlet comparison on water. With constant axial extensions of the outlet data put \(H=q_{0,o}-2r\) and \(V=q_0-q_{0,o}+r\). Since \(T_o=0\) and tests vanish at the wet inlet,
+\begin{equation}\label{eq:dualK}
+ (F-Kq)(v)=F(v)+\int\beta Vv_y+
+ \alpha\int\beta T v_y+\tfrac12\int_{\out}\beta H v_o .
+\end{equation}
+Indeed integration by parts in the skew form first gives \(\int\beta q v_y-\frac12\int_{\out}\beta q_o v_o\) for the term \(-Kq\). Adding the constant extension yields \eqref{eq:dualK}.
+
+A regular and a singular current will represent the first two terms up to explicitly bounded errors. They act on the volume gradient. Their combined squared price and the outlet price \(\int_{\out}\beta H^2/2\) add in the product space defining \(S\). The remaining errors enter in norm. We never subtract two independent approximations to \(M_4^*\).
+
+\newpage
+\subt{Exact duct and controlled velocity replacement}\label{sec:velocity}
+In mm let \(X\) be distance into the liquid from its vertical side wall, \(z\) distance up from its bottom wall, \(w=1.2\), \(d=0.9\). The torsion solution on the whole reflected duct and its integral are
+\begin{align}
+ U&=\frac{z(d-z)}{2}-\frac{4d^2}{\pi^3}
+ \sum_{\substack{n\ge1\\n\ {\rm odd}}}
+ \frac{\sin(n\pi z/d)}{n^3}
+ \frac{e^{-n\pi X/d}+e^{-n\pi(w-X)/d}}{1+e^{-n\pi w/d}},\label{eq:rect}\\
+ G&=\frac{wd^3}{12}
+ \left[1-\frac{192d}{w\pi^5}\sum_{n\ {\rm odd}}
+ \frac{\tanh(n\pi w/(2d))}{n^5}\right],\qquad
+ \beta=\frac{10^6B}{8G}U .\label{eq:gref}
+\end{align}
+The correction is harmonic. Its side trace is the sine series of the parabola, giving all zero walls. Integration gives \eqref{eq:gref}, with \(\Gref=8G\). For the conductance sum the omitted tail beyond 8192 is at most \(1/(4\cdot8192^4)\). On the half-duct grid with spacing \(h_v=0.0015\) mm, wall values are exact. At the other nodes, \(X,w-X\ge h_v\). For the sum in \eqref{eq:rect} the omitted magnitude beyond 2048 is at most \(\exp(-2048\pi h_v/d)/2048^2\), before its prefactor. These bounds use the integrals of the decreasing powers.
+
+\lead{Uniform error}
+Both \(-U_{XX}\) and \(-U_{zz}\) lie in \([0,1]\). For example \(-U_{XX}\) is harmonic with side data one and top and bottom data zero. Differentiate on compact interior sets, then approximate the side values by smooth cutoffs between zero and one vanishing near the corners. The sine extensions converge in the interior by exponential damping. The maximum principle passes to the limit. The other derivative follows from the Poisson equation. Hence the bilinear interpolant is below \(U\), by at most \(h_v^2/4\) by two one-dimensional remainder estimates. On the velocity grid use midpoint nodal values and add a constant equal to half the upper bound on this one-sided excess in capacity units. Including the largest nodal error gives
+\[
+ \norm{\beta-\widehat\beta}_\infty\le\eps_\beta<4.024\ {\rm W/(m^2\,K)} .
+\]
+The shifted values define a comparison only. The physical no-slip coefficient remains in the problem. Total half-pitch capacity \(B/16\) is checked against the integral enclosure. The small extra term on the rim uses the sharper pointwise bound \(U\le 0.6 h_{\rm mm}\) within distance \(h_{\rm mm}\) of any liquid wall. This follows by comparison with the one-dimensional parabolas for the two directions.
+
+\newpage
+\subt{Projection and a computable dual error}
+In each transverse liquid cell use the four products of \(1,\sqrt3(2t-1)\) on normalized coordinates. Denote the local orthogonal projection by \(\Pi\). For these basis functions \(\varphi_i\), form the matrices of normalized integrals
+\[
+ M_{ij}=\int\widehat\beta\varphi_i\varphi_j,\qquad
+ R_{ij}=\int\widehat\beta^2\varphi_i\varphi_j-(M^2)_{ij}.
+\]
+Thus \(R\) is the Gram matrix of \((1-\Pi)\widehat\beta\varphi_i\). Integrate by tensor hats on the velocity grid. The square uses squared hats, adjacent products and their tensor cross terms. Split at every breakpoint of either mesh. Three-point Gauss in each coordinate is exact for these polynomials of degree at most four. The half-outlet costs of \(q_0\) and \(H\) use the matrix upper \(M+\eps_\beta I\) in the sense of quadratic forms.
+
+\lead{Unresolved transverse load}
+Define \(C(f)=(1-\Pi)(\widehat\beta f)\). The coefficient replacement in the volume costs at most \(\eps_\beta\norm{V}_{L^2({\rm water})}/\sqrt{\kw}\) in dual norm. For any columnwise continuous, piecewise affine axial comparison \(L_c\) in the transverse modes with \(L_c=0\) at the outlet,
+\[
+ \int C(V)v_y=\int C(V-L_c)v_y-\int C(\partial_y L_c)v .
+\]
+Axial integration by parts is valid separately in each column, since the mesh and \(\widehat\beta\) are independent of \(y\). There is no inlet work. The last coefficient has zero transverse mean on every cell. Rectangular Neumann Poincaré, with constant the longer transverse cell dimension \(h_{\max}\) divided by \(\pi\), and Cauchy on the two orthogonal gradient components bound the squared dual contribution by
+\begin{equation}\label{eq:project}
+ E_{\Pi}^2\le\frac{1}{\kw}\int_{\rm water}
+ \left[\,|C(V-L_c)|^2+(h_{\max}/\pi)^2|C(\partial_y L_c)|^2\,\right].
+\end{equation}
+The verifier evaluates this using \(R\), physical cell volumes, and exact affine mass in the axial coordinate. A tridiagonal calculation merely proposes binary samples for \(L_c\), the outlet row being exactly zero. Its accuracy cannot invalidate \eqref{eq:project}.
+
+\lead{Why the outlet is retained}
+Since \(V_o=r\), the projection term remaining in \eqref{eq:dualK} is \(\int\Pi(\widehat\beta V)v_y\). After axial integration by parts it prescribes the wet outlet flux \(\Pi(\widehat\beta r)\) and the negative axial derivative of the projected load in the volume. The independent physical outlet term involving \(H\) still contributes its full squared price. No artificial boundary condition has been imposed on the rise.
+
+\newpage
+\subt{Finite-energy rim and vertex fields}\label{sec:rim}
+Use the first axial mesh height \(h=125\) nm. On the half pitch define
+\[
+ s=\max(0.0009-x,\ 0.00065-z,\ z-0.00155)
+\]
+in metres. Write \(t=y/h\), \(v=|s|/h\) in the square \(0\le t,v\le1\), \(\rho_c=\max(t,v)\), \(b=\min(t,v)/\rho_c\). Use \(+\) for \(t\ge v\) and \(-\) for \(t<v\). The limiting value at the origin is zero. In either sector take
+\begin{equation}\label{eq:duffy}
+ D=\rho_c^{1/26}f(b)+\rho_c\{B(b)-f(b)\}.
+\end{equation}
+The polynomials \(f\) interpolate the six entries of the corresponding row of Table~2 divided by \(10^9\) at \(b=0,1/5,\ldots,1\). The verifier uses exact rational differences.
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&0&1/5&2/5&3/5&4/5&1\\\midrule
+Dry \(+\)&1000000000&1001185269&1003638659&1006978044&1010803452&1014808116\\
+Dry \(-\)&1001827780&1002554794&1004583723&1007551619&1011063474&1014808116\\
+Wet \(+\)&1000000000&875119205&760124939&660077311&576135773&506940770\\
+Wet \(-\)&0&125836063&243069442&346267831&433874651&506940770\\\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 2.}{Dimensionless angular samples. Their values select a test. They imply no assumed asymptotic expansion of the physical solution.}
+
+\lead{Temperature field}
+In metal use \(B=1\) and subtract \(t+v-tv\) from \(D\). In water use \(B=1-b/2\) in the \(+\) sector and \(B=b/2\) in the \(-\) sector, and subtract \(t(1-v/2)\). The resulting \(T\) extends by zero. The diagonal, wall, wet inlet and outer traces agree exactly. Ties in the maximum are continuous. Integrability of the squared rim gradient follows from \(2/26>0\).
+
+\lead{Vertices and quadrature}
+At either aperture vertex split by the active offset. In the dry corner, the normalized other offset goes from \(0\) to \(v\), in the wet corner from \(v\) to \(1\). Integrating its two linear hats gives respectively
+\[
+ (v-v^2/2,v^2/2),\qquad ((1-v)^2/2,(1-v^2)/2).
+\]
+On a straight piece both weights are \(1/2\). The two-sector map \((\rho_c,b)\mapsto(\rho_c,\rho_c b)\) or its transpose has Jacobian \(\rho_c\). Every monomial \(\rho_c^p b^q\) thus integrates to \(1/[(p+2)(q+1)]\) for \(p>-2,\ q\ge0\). This supplies the exact gradient energy, the cross with all eight cell hats and the wet \(L^2\) mass. The singular term in \eqref{eq:dualK} costs at most
+\(
+ |\alpha|\sup_{\rm rim}\beta\,\norm{T}_{L^2({\rm water})}/\sqrt{\kw}.
+\)
+
+\newpage
+\subt{Equilibrating the full current}\label{sec:flux}
+Use three strips at the half aperture. The vertical strip spans the whole duct height. Each horizontal strip omits the first wet cell next to the vertical side. Their interiors are disjoint. On each take the local signed distance \(s\) positive into metal. For a stream function, exchange the dry and wet angular profiles in Table~2, choose \(B\) as the quadratic interpolant of this new \(f\) at \(0,1/2,1\), and use \eqref{eq:duffy} without subtraction. With the supplied amplitude \(c\), set
+\[
+ \psi=-cD,\qquad J_y^{s}=\partial_s\psi,\qquad J_s^{s}=-\partial_y\psi .
+\]
+The stream function is continuous across the diagonal and wall, constant along the dry inlet. The current is solenoidal and has no component along the edge. Excising \(\rho_c<\epsilon_0\) gives boundary work \(O(\epsilon_0^{1/26})\) against smooth bounded tests. Density gives the weak identity in the energy space. The wet inlet has zero test trace. At the outer square faces the traces of \(D\) are quadratic, so the outgoing normal currents are linear and can be cancelled by polynomial jumps.
+
+\lead{Regular part}
+Each normal component of \(J^p\) is quadratic in its normal direction and bilinear in the tangential directions. Untrusted numerical samples propose common face values and normal midpoints. Insert a signed jump equal to the negative outgoing stream flux at every outer strip face. On a shared face, the two increasing-coordinate traces are \(F_0+\theta j\) on the lower-index cell and \(F_0-(1-\theta)j\) on the other, where \(j\) is the required jump and \(\theta\) is the latter cell's width-over-conductivity divided by the sum of the two. The difference is \(j\). Set the increasing \(z\)-component at the base to \(-2/(0.024\cdot0.0015)\), set passive exterior normals to zero, prescribe \(\Pi(\widehat\beta r)\) at the wet outlet, and leave the wet inlet free.
+
+The required equation in water is \(-\operatorname{div}J^p=-\partial_y\Pi(\widehat\beta V)\). In a cell of height \(h_y\), let \(A,B,C\) be the lower, middle and upper normal coefficients for a tangential mode. The negative derivative has constant and normalized linear coefficients
+\[
+ (A-C)/h_y,\qquad 2(2B-A-C)/(\sqrt3 h_y).
+\]
+Subtract the lateral negative divergence from the required modes and multiply by \(h_y\), leaving \(a,b\). Starting at the physical outlet and working backwards, set
+\begin{equation}\label{eq:flux}
+ A=C+a,\qquad B=C+a/2+\sqrt3\,b/4 .
+\end{equation}
+When moving to the preceding cell, its upper value is the current lower value \emph{plus the prescribed jump}. This includes the nonzero wet axial jump at the first inlet layer. It is necessary on both materials. These identities prove balance algebraically. Interval checks of zero residual are additional consistency tests.
+
+\newpage
+\subt{Current energy and the reference ledger}
+For each tangential mode the exact mean square in the normal direction is
+\[
+ \left(\frac{A+4B+C}{6}\right)^2+
+ \left(\frac{C-A}{2\sqrt3}\right)^2+
+ \left(\frac{A-2B+C}{\sqrt{45}}\right)^2
+\]
+by the three Legendre coefficients. Sum all modes with cell volume divided by conductivity. Include the entire increment \(\int(|J^s|^2+2J^p\cdot J^s)/k\) by the same rational sector integrals as in Section~\ref{sec:rim}. This prices the full current. The representation error left after integration by parts is a dry divergence term.
+
+For any admissible \(v\), subtract the transverse mean over the entire half pitch at each \(y\). The \(L^2\) norm of the fluctuation is at most \(0.00185/\pi\) times the transverse gradient norm. The mean is controlled by the wet average plus the average wet fluctuation. Its extension to the whole section costs a factor \(a_0=\sqrt{2.775/0.54}\) on their wet norms. The wet inlet gives \(\norm v_{\rm wet}\le0.024\norm{v_y}_{\rm wet}\). Hence
+\[
+ \norm v_{\rm dry}\le
+ \frac{(1+a_0)0.00185/\pi+0.024a_0}{\sqrt{\kw}}\norm v_S
+ <\tfrac18\norm v_S .
+\]
+The following outward values give a short check of the final addition.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+Term & Contribution & Upper bound\\\midrule
+\(a\)&Trial gradient energy, including the rim &3.77505194\\
+\(b\)&Trial outlet &2.26509123\\
+\(c\)&Dual outlet &2.32762780\\
+\(d\)&Regular current energy &20.89272629\\
+\(e\)&Stream energy and cross term &1.82476407\\\midrule
+\(f\)&Dry divergence norm, before factor \(1/8\) &0.00030553\\
+\(g\)&Physical velocity error in norm &0.00374049\\
+\(h\)&Wet rim error in norm &0.00000328\\
+\(i\)&Projection error in norm &0.00550173\\\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 3.}{Reference certificate in SI units. The first five entries are in W\,K. After scaling the dry term the last four are in \((\mathrm{W\,K})^{1/2}\). The entries refer to one half pitch.}
+\medskip
+\noindent Combining \eqref{eq:skew}--\eqref{eq:dualK} with the norm estimates gives
+\begin{equation}\label{eq:ledger}
+ M_4^*\le\tfrac12\left[a+b+
+ \left(\sqrt{c+d+e}+f/8+g+h+i\right)^2\right]<15.58914\ {\rm K}.
+\end{equation}
+One can check the last inequality by isolating the single square root and squaring positive rational numbers. The factor \(1/2\) divides by the applied \(2\) W.

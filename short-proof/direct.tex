@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006963}
+\definecolor{grey}{HTML}{485E69}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={A direct pressure-cap proof for the fixed-flow cold plate},
+ pdfsubject={An analytical reduction using the complete thermal certificates},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{grey}Fixed-flow cold plates}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}Analytical supplement \quad / \quad 15 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}AI-assisted working note \quad / \quad Not peer reviewed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\raggedbottom
+\linespread{1.08}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\Large\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+{\sffamily\bfseries\small\color{sea}SUPPLEMENT TO THE CORRECTED CONTINUUM PROOF}\par
+\vspace{2pt}
+{\raggedright\sffamily\bfseries\LARGE\color{ink}A direct pressure-cap proof for the fixed-flow cold plate\par}
+\vspace{6pt}
+\textbf{What changes.} The common pressure gives an exact cancellation. It lets us prove a bound at a chosen cap without processing any smaller cap. Two analytical estimates replace the stored hydraulic columns. A tangent inequality removes the count minimization. The thermal comparisons of the accompanying 29-page paper remain essential.
+
+\lead{Claim and scope.}
+Use exactly Section 2 of \emph{Certified exclusion of two thermal and hydraulic targets for a fixed-flow parallel-channel cold plate} (the paper). One geometry serves all five loads, including their different flows. The number of straight rectangular passages is $5\le N\le14$ and the total liquid area is $A_T=8.64$ in $\mathrm{mm}^2$. The plate, wall clearances, depths, material constants, liquid-only Dirichlet inlet, axial conduction and all other boundaries are unchanged.
+
+Write $M=M_4$ and $U=M_4^*$ for the candidate and U8 mean rises on the heated face under uniform heating at 32 W and 0.065 L/min. Let $r=r_p$ be the worst paired hydraulic power ratio. We retain the full theorem, in kelvin,
+\[
+ U\le15.58914,\qquad
+ r\le0.8\ \Rightarrow\ M\ge15.67237,\qquad
+ r\le1\ \Rightarrow\ M\ge13.53229.
+\]
+Thus $r_m\ge M/U$ rules out both targets irrespective of $r_h$. We also recover every printed lower bound in the 56-row table. No tight frontier or improved device follows.
+
+\lead{Thermal input from Sections 5--7.5.}
+With the paper's common test $v$, conservative current $J$ and physical capacity density $\beta$, the load field $X$ has squared norm $32M$. Pair it with $Y_c=Y(v)-(J/\sqrt k,0)$. Integration by parts cancels the downstream work exactly. Only the nonnegative inlet term remains in addition to the base load. Thus
+\[
+ (X,Y_c)\ge32\bar w,\qquad
+ \norm{Y_c}^2\le p_s+\sum_i E_i(r).
+\]
+The floor direction is orthogonal to $Y_c$. Bessel's inequality and the signed floor test in Section 6.3 therefore give
+\begin{equation}
+ M\ \ge\ {C\over p_s+\sum_i E_i(r)}+T_5-\delta(N-5),
+ \qquad C=32\bar w^2.
+\end{equation}
+The positive part in that floor formula stays active since $10.8+0.85(14)<24$. Hence the affine term is exact for the lower estimate. Direct rational integration of the supplied wall and floor functions gives $\bar w\ge1$, $p_s<0.04120543$, $T_5>0.1571379$ and $0<\delta<0.00416$.
+
+\lead{Shared weights.}
+Each section belongs to a box in area $A$ and long-to-short aspect $t$. At fixed $r$ its cost is at most the bilinear interpolation in $(A,\log t)$ of four polynomials $e_0+r e_1+r^2e_2$ with nonnegative coefficients. Those three columns and the area column are the only corner data needed. Establishing them still requires the source correction, whole-current interpolation, mixed-inlet estimate and error analysis of the paper. We use exactly their weights for a new hydraulic bound.
+
+\newpage
+\titleline{1 \quad Two analytical estimates for rectangular ducts}
+Let $G=A^2g(t)$ denote the integral of the no-slip Poisson solution, in $\mathrm{mm}^4$. On the unit square the normalized operator is $-t^{-1}\partial_{11}-t\partial_{22}$. The sine series and the side-wall correction to a parabola (paper, Sections 7.1 and 8.2) give
+\begin{align*}
+ g(t)&={64\over\pi^6}\sum_{m,n\ \mathrm{odd}}\!
+ {1\over m^2n^2(m^2/t+n^2t)}\\
+ &={1\over12t}\left(1-{192\over\pi^5t}
+ \sum_{n\ \mathrm{odd}}{\tanh(n\pi t/2)\over n^5}\right).
+\end{align*}
+All indices are positive. Interchanging the transverse coordinates preserves $G$.
+
+\lead{Pair the modes.}
+Set $s=t+t^{-1}\ge2$. The two inverse eigenvalue factors with indices exchanged sum to
+\[
+ {(m^2+n^2)s\over(m^2-n^2)^2+m^2 n^2s^2}.
+\]
+Relative to its value at $s=2$ this lies between $2/s$ and $s/2$. This works for the diagonal by halving the pair. Keep the $(1,1)$ term exactly, with $a_1=32/\pi^6$ its value at the square. Then
+\[
+ {2g(1)\over s}\le g(t)\le {2a_1\over s}+{s\over2}(g(1)-a_1).
+\]
+For $2\le s\le3$ the right side is at most $g(1)$ since $(s/2)(g(1)-a_1)\le a_1$. For any square test $f$ with zero trace, integration against $1/2-X_j$ in each coordinate gives $\int f_j^2\ge12(\int f)^2$. Apply this to the torsion solution, whose energy is $g(t)$, to obtain $g(t)\le1/(12s)$. This handles $s\ge3$ and also sharpens interpolation. With $0.03514<g(1)<0.03515$ and $a_1>0.033$ we have
+\begin{equation}
+ {G\over A}\ge {2g(1)\over w_d^{-2}+d^{-2}}>0.00782,\qquad
+ \qquad {G\over A^2}<0.03515.
+\end{equation}
+Here $w_d\ge0.55$ and $d\ge0.42$ are in millimetres. Neither inequality uses a check over the section boxes.
+
+\lead{One-dimensional enclosures.}
+Write $S=\sum_{n\ \rm odd}n^{-5}$. Through $n=127$ the tail is at most $1/(4\cdot127^4)$, giving $1.0045237623<S<1.0045237633$ and $192S/\pi^5<0.631$. Thus $g(t)\ge l(t)=(1-0.631/t)/(12t)$. Its minimum on a closed interval occurs at an endpoint.
+
+To bound $g$ above, subtract from the lower endpoint of $S$ an upper bound on
+\[
+ \sum_{n\ \rm odd}{2\over n^5(1+e^{n\pi t})}.
+\]
+Use the first three terms with $e^{\pi t}$ replaced by a lower bound and add $2/[7^5 23^7(1-23^{-2})]$. Use the upper $\pi$ in the denominator of $192/\pi^5$. Call the result for $g$ itself $\widehat g$. The opposite choices, omitting the positive correction tail, give the lower check at $1$ and $4/3$. The code checks the displayed constants, including $0.31572805<G_*=8(1.08)^2 g(4/3)<0.315729$, by rational series.
+
+\newpage
+\titleline{2 \quad Use the actual pressure before taking a maximum}
+Write $G_- = 0.31572805$, $G_+=0.315729$, and $G_\Sigma=\sum_iG_i$. Because the same total flow is prescribed for a design and U8 in each load, the linear hydraulic law gives $r=G_*/G_\Sigma$. This identity holds at all five loads.
+
+\lead{A local pressure ceiling.}
+Take one section box $B=[x,y]\times[a,b]$ in area and aspect. For a corner $(A,t)$ set
+\[
+ G^\uparrow(A,t)=A^2\left[\widehat g(t)+
+ {(b/a-1)^2\over96(a+1/a)}\right]
+\]
+and round up to $10^{-11}$. Indeed each positive sine summand of $g$ is a scaled translate of $\operatorname{sech}$ in $\log t$, so $|g''|\le g\le1/[12(a+1/a)]$ there. The second derivative estimate passes to the sum by absolute uniform convergence on compact intervals. Linear interpolation adds at most the displayed allowance. Convexity of $A^2$ gives the same weights as in the thermal bound.
+
+Let $m_0=0.00782$ and $M_0=0.03515$. Every design using $B$ has $L_B\le G_\Sigma\le U_B$ where
+\begin{align*}
+ L_B&=x^2\min(l(a),l(b))+m_0(A_T-y),\\
+ U_B&=\max_B G^\uparrow+M_0\{(A_T-x-0.693)^2+3(0.231)^2\}.
+\end{align*}
+The maximum is over four corners. There are at least four other ducts of area at least $0.231$ each. Merging down to four and moving all surplus into one can only increase their sum of squares. This proves the upper bound by (2). Round $L_B$ down and $U_B$ up to $10^{-11}$.
+
+\lead{Direct cap inequality.}
+Fix a closed cap $P>0$. Discard only boxes with $P U_B<G_-$. For each remaining box put $q_B=\min(P,G_+/L_B)$. Choose $c,d\ge0$ and let $b_P$ majorize the following expression at every retained corner.
+\begin{equation}
+ e_0+q_B e_1+q_B^2e_2+{c q_B\over P}G^\uparrow-d A .
+\end{equation}
+For an actual design with $r\le P$, every used box remains and $0<r\le q_B$. The expression is nondecreasing in the pressure argument. The common weights preserve area exactly. Hence
+\[
+ E_i(r)+{cr\over P}G_i\le dA_i+b_P .
+\]
+Sum before relaxing the hydraulic term. The credit is exactly $crG_\Sigma/P=cG_*/P$, independent of the actual pressure. Thus
+\begin{equation}
+ p_s+\sum_iE_i(r)\le D_N=p_s+dA_T+N b_P-cG_-/P .
+\end{equation}
+This single inequality covers the whole interval $0<r\le P$. It needs no pressure subdivision. The box feasibility test is retained.
+
+\newpage
+\titleline{3 \quad Close the theorem and check the remaining work}
+\lead{Reduce the count to one endpoint.}
+Assume $D_5,D_{14}>0$, as checked. The identity
+\[
+ {C\over D_N}={C\over D_5}-{C b_P\over D_5^2}(N-5)
+ +{C b_P^2(N-5)^2\over D_5^2D_N}
+\]
+and (1) show that $-Cb_P\ge\delta D_5^2$ suffices for $M\ge C/D_5+T_5$ for all ten counts. This argument even permits real counts in the indicated interval. It makes no claim that a five-duct device attains the bound.
+
+\lead{Two support checks.}
+The table gives outward upper bounds in (3) and (4). Values in the last column are rounded down.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$P$ & $d$ & $c$ & $b_P$ & $D_5$ upper & $M$ lower (K)\\\midrule
+0.800 & 0.28551408 & 0.97378830 & $-0.01224938$ & 2.062485 & 15.67237\\
+1.000 & 0.32460280 & 1.20679232 & $-0.01445207$ & 2.392496 & 13.53229\\\bottomrule
+\end{tabular}
+\end{center}
+For either row, $32(0.012)/(2.4)^2>0.00416$. Substituting $32/D_5+0.1571379$ with the tabulated ceilings proves the two floors directly. Only these two slope pairs are needed for the theorem. The full table uses its own pairs and retains the exact floor and wall constants.
+
+\lead{Reference upper.}
+On the reflected U8 half pitch put $S=(\mathcal A+\mathcal A^*)/2$, $K=\mathcal A-S$. Completing a square gives
+\[
+ S(q,q)+\norm{F-Kq}_{S^*}^2-2U
+   =\norm{Sq+K(u-q)}_{S^*}^2\ge0 .
+\]
+Use the conforming field, outlet term, equilibrated currents and four residual allowances proved in Section 8. From Table 3 the trial energy is at most $6.04014317$, the main dual square at most $25.04511816<5.00451^2$, and the remaining norm at most $0.0092837$. Consequently
+\[
+ U\le\tfrac12[6.04014317+(5.00451+0.0092837)^2]<15.58914 .
+\]
+Thus the two strict contradictions are at least $0.08323$ K and $1.060978$ K. No peak calculation or relaxation of the physical comparison is needed. The 56-row audit uses the finer outward ledger in \code{example.txt}.
+
+\lead{What was checked.}
+The exact direct calculation verified all 56 mean and 56 ratio floors. A second implementation checked (3) in physical units and evaluated all 560 count cases against the original transcript. For the two theorem caps the terminal comparison uses 81,076 corner tests in place of 1,275,280 over the original 34 intervals. For all 56 caps it uses 2,244,540 versus 2,009,036. These are counts of comparisons, not end-to-end timings. The main thermal verification remains necessary.
+
+\lead{Status.}
+OpenAI ChatGPT and Codex contributed to the mathematics, code and writing. No external peer review or independent human verification is claimed. Two later U8 simulations disagree with the continuum interval. Their inlet losses differ, the cause remains unresolved, and neither simulation supplies a premise. See the paper, Section 11, and the accompanying verification instructions.
+\end{document}

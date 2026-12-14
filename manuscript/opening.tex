@@ -1,0 +1,99 @@
+\begingroup\linespread{1.06}\selectfont
+\noindent{\sffamily\small\bfseries\color{sea}MATHEMATICAL ENGINEERING \quad / \quad WORKING PAPER}
+\par\vspace{9pt}
+{\raggedright\noindent\color{ink}\sffamily\bfseries\LARGE
+Certified exclusion of two thermal and hydraulic targets for a fixed-flow parallel-channel cold plate\par}
+\vspace{7pt}
+\noindent{\small\color{grey}AI-assisted manuscript \quad $\cdot$ \quad 14 December 2026}
+\par\vspace{5pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.6pt}}\par
+\lead{Abstract}
+Can redistributing a fixed volume of water passages reduce pumping power by 20\% without increasing either mean or peak temperature? Can it reduce both temperatures by 20\% without increasing pumping power? We give a computer-assisted negative answer for a specified steady three-dimensional conjugate heat-transfer problem. Between five and fourteen unequal rectangular ducts share a pressure head. Their dimensions and positions vary continuously. For the uniform member of a five-load comparison, the mean heated-face rise of the eight-duct reference is at most \(15.58914\) K. Every design at or below 80\% of its hydraulic power has mean rise at least \(15.67237\) K. At or below its full power the corresponding bound is \(13.53229\) K. Either inequality alone separates the associated target, irrespective of the peak. The proof couples a signed thermal test to the exact hydraulic conductance, balances its downstream transport by conservative currents, and prices the resulting costs over 10,655 continuous section boxes. A separate skew-form estimate certifies the reference, including its mixed inlet edges and vertices. Reproduction requires only the supplied numerical witnesses, Python and NumPy under stated arithmetic assumptions.
+
+\lead{Keywords}
+Conjugate heat transfer, rectangular ducts, design exclusion, functional bounds, interval arithmetic, equilibrated flux.
+
+\sect{The question behind a negative result}
+A search over channel layouts can establish feasibility by producing one sufficiently well verified design. Failure of the search leaves open whether a different width, depth, location or duct count could meet the specification. A useful negative answer must control those choices simultaneously. This is especially delicate when a small thermal margin must survive both the continuum approximation and the comparison with a reference device.
+
+The problem here is a self-posed mathematical benchmark. The resource constraints are fixed before the comparison. They preserve the total liquid volume, liquid flow in each load, footprint and core thickness. The reference need not be globally optimal for the two proposed improvements to be impossible. Our result bounds a portion of the attainable frontier. It makes no prediction of savings for a manufactured exchanger.
+
+The physical tension is that a large conductance at fixed volume can favour concentrating water into a few passages. Heat must then travel through the metal to reach them, and the water carries an increasing fraction of the heat downstream. Bounding these mechanisms separately gives a design artificial freedom. We retain a common pressure multiplier and make the thermal cost and hydraulic benefit refer to the same section at each step.
+
+\lead{Reading guide}
+Sections~2--4 state the problem, result and scope. Sections~5--7 prove the design bound and its finite reduction. Section~8 certifies the reference. Section~9 explains the arithmetic. Sections~10--11 give the decision and its limits.\par
+\endgroup
+
+\newpage
+\sect{Fixed-flow comparison problem}\label{sec:model}
+\lead{Geometry}
+Coordinates in this paragraph are in millimetres. In the box
+\((0,24)\times(0,24)\times(0,1.85)\) choose one geometry for all loads. The water ducts, numbered by increasing \(x_i\), have closures in the cross-section given by
+\[
+ [x_i-w_i/2,x_i+w_i/2]\times[1.55-d_i,1.55],\qquad i=1,\ldots,N.
+\]
+They run straight along \(0<y<24\). The remainder is aluminium. Require \(5\le N\le14\) integral, \(w_i\ge0.55\), \(0.42\le d_i\le1.20\), at least \(0.45\) between adjacent ducts, at least \(0.225\) at each outer \(x\)-wall and \(\sum_i w_i d_i=8.64\) in \(\mm^2\). The reference U8 has eight widths \(1.20\), depths \(0.90\), and centres \(3(j+1/2)\) for \(j=0,\ldots,7\). Its area is \(8.64\) and its interior and exterior clearances are \(1.80\) and \(0.90\), respectively.
+
+\lead{Physics}
+Use SI units for the equations, with \(L=0.024\) m. Each fully developed axial speed \(u_f\) solves \(-\mu\Delta_{xz}u_f=\Delta p/L\) with zero trace on the duct walls. The common head gives total flow \(Q\). Set \(P_{\rm hyd}=Q\Delta p\), \(\mu=0.000890\) Pa\,s, \(\rho=997\) kg/m\(^3\), \(c_p=4182\) J/(kg\,K), \(\ks=167\) and \(\kw=0.607\) W/(m\,K). Put \(\beta=\rho c_p u_f\) in water and zero in metal. The rise \(u\) satisfies
+\begin{equation}\label{eq:pde}
+ \grad\cdot(-k\grad u+\beta u\,\mathbf e_y)=0.
+\end{equation}
+Temperature and normal conductive flux are continuous across all interfaces. Set \(u=0\) on the liquid inlet \(\wet\) at \(y=0\). All other exterior surfaces, including liquid outlet \(\out\), have zero normal conductive flux except the heated base \(\base\) at \(z=0\). The inward heat flux there is
+\[
+ q_b=W[(1-f)/L^2+f g_x(x)g_y(y)],\qquad
+ g_a(t)=\frac{\exp[-(t-a_{\rm hot})^2/(2s_a^2)]}
+ {\int_0^L\exp[-(r-a_{\rm hot})^2/(2s_a^2)]\dd r},
+\]
+with \(s_x=2.8\) mm and \(s_y=4\) mm. Convert coordinates to metres and flows by \(Q=Q_{\rm table}/60000\) in m\(^3\)/s. Axial diffusion is retained in both materials.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}\toprule
+Load & \(Q\) (L/min) & \(W\) (W) & \(f\) & \(x_{\rm hot}\) (mm) & \(y_{\rm hot}\) (mm)\\\midrule
+1 &0.065&32&0.78&8.5&17\\
+2 &0.045&32&0.72&9.5&14\\
+3 &0.085&40&0.78&7.5&19\\
+\textbf{4} &\textbf{0.065}&\textbf{32}&\textbf{0}&8.5&17\\
+5 &0.065&32&0.78&15.5&17\\\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 1.}{The five imposed loads. The centre has no effect in load 4, whose uniform heating supplies a necessary condition in both comparisons.}
+
+\newpage
+\sect{An outer bound on attainable performance}\label{sec:theorem}
+For each load \(j\) let \(M_j=L^{-2}\int_{\base}u_j\), \(H_j=\max_{\overline{\base}}u_j\), and \(P_j=P_{{\rm hyd},j}\). A star denotes U8 under the same load. For \(D=M,H,P\), use \(r_D=\max_{1\le j\le5}D_j/D_j^*\), denoted by \(r_m,r_h,r_p\), respectively. A design must meet all three inequalities of at least one of the following targets:
+\[
+ {\rm I}\quad(r_p,r_m,r_h)\le(0.8,1,1),\qquad
+ {\rm II}\quad(r_p,r_m,r_h)\le(1,0.8,0.8).
+\]
+Here and below the ordering of triples is componentwise.
+\begin{theorem}[Fixed-flow exclusion]\label{th:main}
+For the problem in Section~\ref{sec:model}, \(M_4^*\le15.58914\) K. For every admissible geometry,
+\begin{align}
+ r_p\le0.8 &\ \Longrightarrow\ M_4\ge15.67237\ {\rm K},\label{eq:A}\\
+ r_p\le1 &\ \Longrightarrow\ M_4\ge13.53229\ {\rm K}.\label{eq:B}
+\end{align}
+Neither target is attainable. The conclusions include equality at either power cap and require no constraint on the peak ratio.
+\end{theorem}
+\noindent
+Indeed \(r_m\ge M_4/M_4^*\). At cap \(0.8\), the difference from the largest permitted mean is at least \(15.67237-15.58914=0.08323\) K. At cap \(1\), it is at least \(13.53229-0.8(15.58914)=1.060978\) K. Sections below prove the three temperature bounds. The small first separation makes a certified reference essential.
+
+\begin{center}\includegraphics[width=\linewidth]{exclusion.pdf}\end{center}
+\capline{Figure 1.}{Panel A shows part of the computed outer bound. For each closed power cap, every mean ratio below its certified level is excluded, for every peak ratio. The staircase uses the next cap to the right, with no interpolation. The brown corners mark the targets. Only U8 is plotted as attainable. Panel B compares lower and allowed upper rises. Displayed separations are rounded down.}
+
+\lead{Logical scope}
+The question also asks for all three ratios in any finite-resolution comparison. Here no candidate is ranked by sampled temperatures. The exact U8 triple is \((1,1,1)\) by identity. For every other geometry the forbidden region extends through the entire peak coordinate. A sharp three-objective frontier, peak bounds and attainable improvements below 20\% are separate questions.
+
+\newpage
+\sect{Relation to earlier work and proof strategy}
+\lead{Engineering comparison}
+Liquid microchannel cooling has a long history in electronics \cite{tuckerman}. Hamburgen \cite{hamb} obtained both lower and upper resistance bounds from infinite and truncated fin models. Here the unknown is the solution of the coupled core equations. The shape dependence of Poiseuille conductance is classical \cite{mortensen}. Zhang and Jaluria \cite{zhang} consider reliability under uncertainty. Hadad et al.\ \cite{hadad} optimize flow distribution under hotspots. Yang et al.\ \cite{yang} compare computed Pareto frontiers. Shang et al.\ \cite{shang} optimize a rectangular-channel model. Taheri and Salimpour \cite{taheri} study nonuniform heating with design relations and three-dimensional simulation. Their geometries, constraints and baselines differ. Improvement over a different reference is compatible with Theorem~\ref{th:main}.
+
+\lead{Mathematical comparison}
+Variational bounds on advective transport are well established. Doering and Tobasco \cite{doering} consider wall-to-wall transport, Tobasco \cite{tobasco} treats internal cooling, and Song, Fantuzzi and Tobasco \cite{song} treat balanced sources and sinks. Alben \cite{alben} jointly studies flows and wall shapes in planar convection. Guaranteed outputs of weak advection--diffusion problems have also been studied using equilibrated and flux-free formulations \cite{sauer,pares}. The signed skew identity, rectangular Fourier series and outward rounding are treated here as established tools.
+
+\lead{Specific contribution}
+The new claim put forward for scrutiny is a quantitative exclusion for this design class. The construction combines an inlet test admitting arbitrary duct placement, a moment correction preserving a shared metal temperature trace, and a return current supported on disjoint portions of the actual plate. The resulting section costs carry the \emph{same} weights as the hydraulic conductance in the final bound. This prevents a fictitious combination of inexpensive cooling and unrelated high conductance. A second construction resolves the reference independently with a single skew test and a mixed-edge current. No general novelty or universal performance limit is claimed for any individual ingredient.
+
+\begin{center}\includegraphics[width=.94\linewidth]{geometry.pdf}\end{center}
+\capline{Figure 2.}{The reference cross-section in A is to scale. B and C are schematic. In B, dashed midlines split a return column into four quadrants. In C, the dry inlet correction fits inside the shaded quarter-circle. The wet correction continues to the end of the inlet layer.}

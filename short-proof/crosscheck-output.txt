@@ -1,0 +1,3 @@
+Cross-check passed conditionally on the thermal inequalities.
+56 closed caps, 112 published floors, 560 integer-count comparisons.
+2244540 admitted corner tests with rational arithmetic.

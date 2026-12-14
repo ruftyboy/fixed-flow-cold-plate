@@ -1,0 +1,86 @@
+\newpage
+\sect{Computer-assisted verification}\label{sec:comp}
+The analytic proof reduces to inequalities on finite comparisons. The supplied \code{run.py} reads only \code{witness.xz} in addition to its runtime and NumPy. It regenerates the hydraulic solution enclosure, the U8 ledger, every design cost, the box cover and the exact reduction. No numerical solution file is accepted as a temperature bound. No optimizer, private library, precomputed corner table or external service is required.
+
+\subt{Arithmetic contract}
+Inputs are integers, rationals or finite binary values defining particular tests. Use IEEE binary64 with round to nearest, gradual underflow, correctly rounded square root, ordinary reductions and assertions enabled. Use neither unsafe reassociation nor reduced-precision products. The interval routines expand each elementary operation out to the adjacent representable numbers. Reciprocal requires exclusion of zero. Negative lower endpoints are clipped before a square root only for known nonnegative quantities. The interval magnitude routine returns an upper envelope, used one-sidedly. Unverified floating operations in the axial filter, free face proposals and trial selection define arbitrary finite comparison numbers. All effects of those choices are priced afresh.
+
+\lead{Elementary functions}
+Machin's formula and 24 terms of the alternating series for each arctangent bracket \(\pi\). For \(\sin(\pi n/d)\) first reduce by exact integer symmetry to \([0,\pi/2]\), then use the polynomial through degree 33 with error at most \(2^{34}/34!\). For \(\exp(-x)\), \(x\ge0\), cap at 60 for the upper estimate, use zero as a lower when the interval reaches 60, and evaluate the reduced argument \(x/256\) through degree 19 with remainder at most \(1/20!\), followed by eight squarings. The tiny negative lower endpoints allowed at zero are also covered since \(|x/256|<1/4\) there. Arrays of integer indices and the triple-sine products remain in range. Dyadic samples have exact conversion under the checked bit bounds.
+
+\lead{Reductions}
+Let \(u_{\rm fl}=2^{-53}\) and \(\varepsilon_{\rm fl}=2u_{\rm fl}\). For an ordinary summation tree with \(n<2^{31}\), a product of at most \(n\) rounding factors along a path differs from one by at most
+\(\gamma_n=nu_{\rm fl}/(1-nu_{\rm fl})\).
+This follows by expanding the factors or bounding the product by the geometric series. The absolute underflow error is at most \(2n\,2^{-1074}\) before the final outward step. Use a reserve \(8n\varepsilon_{\rm fl}\) times the computed sum of input magnitudes plus \(10^{-280}\). This dominates \(\gamma_n\) even after allowance for the magnitude summation and the reserve's own rounding. The same bound with the total number of input entries applies to accumulation into bins. See also Rump \cite{rump} for error bounds on floating reductions.
+
+\newpage
+\subt{Matrix products, exact reduction and reproducibility}
+For two interval matrices use lower endpoints \(x,y\) and widths \(d_x,d_y\) rounded up componentwise. Write \(A=x+\alpha,\ B=y+\delta\), with \(0\le\alpha\le d_x,\ 0\le\delta\le d_y\). Then
+\begin{equation}\label{eq:cross}
+ |AB-xy|\le |x|d_y+d_x(|y|+d_y)=:W,\quad
+ W\le M=(|x|+d_x)(|y|+d_y).
+\end{equation}
+All products in \eqref{eq:cross} are ordinary matrix products. Both uncertainties can occur simultaneously. In particular, if both intervals are \([0,1]\), the product of their widths is essential. The centre is the computed lower-endpoint product. Expand on both sides by the computed
+\[
+ W+32n\varepsilon_{\rm fl}M+10^{-240}
+\]
+and take adjacent outer endpoints. The verifier uses explicit NumPy \code{einsum} contractions with optimization disabled.
+
+For clarity, \(n<2^{20}\) is the contracted dimension. Allow at most \(n\) products and \(n\) additions in each dot product, including ordinary trees or fused multiply-add. The path length including the input sums and additions of reserves is bounded by \(2n+8\). The centre error is at most \(\gamma_{2n+8}M\), and the possible underestimate of \(W\) is at most \(\gamma_{2n+8}W\), up to absolute underflow. The reserve on \(M\) retains at least the fraction \(1-\gamma_{2n+8}\). As \(\gamma_{2n+8}<11nu_{\rm fl}\), this more than covers both errors. Operands are checked below \(10^{50}\) in magnitude. Even \(100n\) additive underflow errors of \(2^{-1074}\) amplified by \(10^{51}\) cost less than \(10^{-240}/2\). Width subtractions themselves are rounded outward. The bound assumes this arithmetic contract. It does not formally verify Python or a processor.
+
+\lead{Discrete certificate}
+The checker converts the three nonnegative energy coefficients and hydraulic endpoints with outward rounding before scaling to integers. With \(A=x/10^6\), \(G^+=g/10^{11}\), \(e_i=b_i/10^{11}\), \(p_+=p/1000\), \(d_p=d/10^8\) and \(c_p'=c/10^8\), multiply the expression in \eqref{eq:dual} by \(10^{19}\). Each discrepancy is the integer
+\[
+ 10^8 b_0+10^5p b_1+100p^2 b_2+c g-10^5xd .
+\]
+This sign convention rewards large hydraulic conductance only when actually supported by a joint corner. The maximum, count minimization, floor contribution and final inequalities use arbitrary-precision integers or rational numbers. The bundled reproducibility guide specifies the stream, dimensions, hashes, environment and failure conditions.
+
+\newpage
+\sect{Numerical certificates and decision}\label{sec:final}
+The verification stream specifies all comparison fields, separately from any solution strategy. One isolated replay on 64-bit Windows with CPython 3.12.16 and NumPy 2.2.6 read only the witness alongside the checker. It completed in about 225 seconds. This measures checking on one system and excludes the earlier search for the witnesses. The operating time is not a complexity or speedup claim.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}\toprule
+Cap & \(M_4\) (K) & \(r_m\) & Cap & \(M_4\) (K) & \(r_m\)\\\midrule
+0.400 &24.17356 &1.55066 &0.900 &14.54550 &0.93305\\
+0.500 &20.41309 &1.30944 &\textbf{1.000} &\textbf{13.53229} &\textbf{0.86805}\\
+0.600 &18.42510 &1.18191 &1.025 &13.29595 &0.85289\\
+0.700 &16.92131 &1.08545 &1.100 &12.61830 &0.80942\\
+0.750 &16.27629 &1.04407 &1.200 &11.78681 &0.75609\\
+\textbf{0.800} &\textbf{15.67240} &\textbf{1.00534} &1.500 &9.67302 &0.62049\\
+0.805 &15.61904 &1.00191 &4.700 &2.38744 &0.15314\\\bottomrule
+\end{tabular}
+\end{center}
+\capline{Table 4.}{Selected closed hydraulic caps. Both output columns are lower bounds rounded down from the replay, using its U8 ceiling of \(15.5891340024\) K. These are inequalities for every design under each cap, independent of \(r_h\). The theorem uses deliberate extra rounding slack.}
+
+\lead{Shorter exclusion check}
+Even omitting the second term of \eqref{eq:floor}, the rational reduction gives \(\bar w\ge1\) and a floor contribution exceeding \(0.11342331\) K. The maximal denominators in \eqref{eq:den}, over all counts and pressure intervals up to the two caps, are bounded by \(2.06249\) and \(2.39250\) W/K respectively. Therefore the two simpler lower bounds exceed \(15.62865\) and \(13.48855\) K. They already imply strict exclusion. The extra floor contribution gives the stronger statement.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+The U8 check gives \(0.315728051368\le\Gref\le0.315728051373\) in \(\mm^4\), validating the hydraulic constants. Equation~\eqref{eq:ledger} bounds \(M_4^*\). Equation~\eqref{eq:master} with \eqref{eq:floor} and \eqref{eq:den} gives Table~4 and hence \eqref{eq:A}--\eqref{eq:B}. The necessary mean tests in Section~\ref{sec:theorem} decide both branches.
+\end{proof}
+\lead{A scalar margin}
+Define \(\lambda_*\) as the infimum over admissible designs of
+\[
+ \min\{\max(1.25r_p,r_m,r_h),\ \max(r_p,1.25r_m,1.25r_h)\}.
+\]
+It lies in \([1.001,1.25]\). For the first branch, \(r_p>0.805\) suffices by pressure alone, and otherwise Table~4 gives \(r_m>1.001\). For the second, split at \(1.025\) and use \(1.25r_m>1.001\) below that cap. U8 gives the upper. No attainment of the infimum is assumed.
+
+\newpage
+\sect{Interpretation, limitations and reproducibility}
+\lead{What changes the engineering decision}
+At 80\% hydraulic power, even the smallest possible mean rise in the admitted class exceeds the reference ceiling. At full power a 20\% reduction of both thermal observables would require at most \(12.471312\) K in load 4, below the certified lower. The latter bound also limits the reduction of the worst mean ratio at this cap to less than \(13.2\%\). These are upper limits on potential improvements. They do not exhibit an improved geometry or certify an operating point of a physical installation.
+
+\lead{Physical scope}
+The core has straight rectangular passages, a fixed roof, a fixed liquid area, fully developed laminar flow, a common head adjusted to each prescribed flow, constant properties and ideal thermal contact. The liquid-only inlet Dirichlet condition is essential. Manifolds, entrance development, bends, recirculation, pump efficiencies, contact resistances, transient operation, temperature dependence and boiling are outside the model. The first margin is small in absolute temperature. It supplies no robustness claim under changes of properties, tolerances or boundary conditions. Replacing the core, changing the flow controls or revising the loading can change feasibility.
+
+\lead{Mathematical scope}
+The attainable set may be strictly smaller than the allowed side of Figure~1. Deliberate relaxations include ignoring some constraints on combined positions after constructing valid local returns, using a common floor estimate and allowing every count separately in each pressure interval. These relaxations can weaken the exclusion. They cannot exclude a genuine design if the established one-sided enclosures hold. No calculation of the nonuniform maxima, a sharp frontier, or the optimal design is asserted.
+
+\lead{Reproducibility and review}
+The accompanying packet contains the exact local statement, this proof, the source of the checker, the numerical comparisons, an example transcript and integrity hashes. The mathematical argument is computer-assisted. Its trust base includes the transcription of the problem, analytic estimates, implementation of the comparison fields, and the arithmetic contract. A new run checks the finite inequalities. It cannot certify the derivation by itself. A second checker, \code{check\_reduction.py}, uses integer and rational arithmetic on the exported corner table. It assumes those inequalities and Table~3. Match its table hash to the one generated by \code{run.py}. No claim is made of external replication, proof-assistant verification or laboratory validation.
+
+\lead{Numerical discrepancy and disclosure}
+For U8 under uniform heating, two later finite-volume schemes on matching grid lines gave mean rises of $17.08595$ and $11.78336$ K. Both lie outside the implied interval $[13.53229,15.58914]$ K. Conductive inlet losses differed sharply. The cause is unresolved. Neither scheme enters the proof.
+
+OpenAI ChatGPT and Codex contributed substantially to the derivation, proof strategies, code, calculations, checks, literature search and writing. This working paper has no human byline. No external peer review or independent human verification is claimed.

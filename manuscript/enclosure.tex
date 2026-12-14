@@ -1,0 +1,195 @@
+\newpage
+\sect{Enclosing a continuum of sections}\label{sec:enclosure}
+\subt{Separation of variables and interpolation}
+In this section \(\langle f,g\rangle\) denotes the \(D\) integral of the product. All sine indices are positive and odd because the functions are symmetric separately in the two coordinates. With \(\nu_{mn}=m^2/t+n^2t\), the sine coefficients and conductance are
+\begin{equation}\label{eq:G}
+ b_{mn}(t)=\ip{\ut}{e_m e_n}=\frac8{\pi^4mn\nu_{mn}},\quad
+ g(t)=\frac{64}{\pi^6}\sum_{m,n}\frac1{m^2n^2\nu_{mn}} .
+\end{equation}
+Indeed \(1\) has coefficients \(8/(\pi^2mn)\) and the eigenvalues are \(K_{mn}=\pi^2\nu_{mn}\). Retain the first \(J=144\) odd indices on each axis in \(U^J\) and \(g^J\). Then
+\begin{align}
+ 0\le g-g^J &\le \frac{128(t+t^{-1})}{3\pi^6(2J)^3}=:\tau_g(t),\label{eq:gerr}\\
+ \norm{\ut-U^J}_2 &\le\frac8{\pi^4}
+ \sqrt{\frac{2(t^2+t^{-2})}{5(2J)^5}}=:\tau_U(t).\label{eq:uerr}
+\end{align}
+Use the two omitted strips, \(\sum_{n\ge1}n^{-2}\le2\), and the integrals of the decreasing fourth and sixth powers from \(2J\). These estimates also control the tails on compact aspect intervals.
+
+For \(a\le t\le b\), denote by \([\,\cdot\,]\) the linear interpolation of endpoint values in \(\log t\). Put \(\Delta=b/a-1<0.1\) and \(\Lambda=\pi^2(a+1/b)\). Each \(1/\nu_{mn}\) is a positive multiple of a translate of \(\operatorname{sech}(\log t)\), bounded in absolute second derivative by itself. Taking the \(L^2\) norm componentwise gives a second derivative norm at most \(\norm{\ut}_2\le1/\Lambda\). Similarly \(|g''|\le g\le1/(12a)\), with primes in log aspect. The last bound uses comparison with \(X_2(1-X_2)/(2t)\), which also gives \(\ut\le1/(8a)\). The interpolation remainder, using \(\log(b/a)\le\Delta\), gives
+\begin{align}
+ \norm{\ut-[U^J]}_2&\le\max(\tau_U(a),\tau_U(b))+\Delta^2/(8\Lambda)=:\eps,\label{eq:eps}\\
+ [g^J]-H &\le g(t)\le[g^J+\tau_g]+H,\qquad H=\Delta^2/(96a).\label{eq:interpG}
+\end{align}
+
+\lead{Finite data}
+On each box, store 33 common parameter knots and wall values with denominators \(2^{32},2^{30}\), respectively. The 126 liquid coefficients at each knot have denominator \(2^{36}\) and use the first \(14\times9\) odd modes of \eqref{eq:profile}. The return fraction has denominator \(2^{18}\). The checker requires only finite comparisons. No optimality or accuracy of their generating procedure enters the proof.
+
+\newpage
+\subt{Enforcing balance for the actual aspect}
+Write \(P\) for the provisional profile on a box. With \(E=e_1e_1\) use the actual-aspect correction
+\begin{equation}\label{eq:lift}
+ \td P=P+\delta s E,\qquad
+ \delta=\frac{\ip{\ut}{P_0-P_1}}{b_{11}(t)},\qquad
+ b_{11}(t)=\frac8{\pi^4(t+1/t)} .
+\end{equation}
+This exactly enforces \eqref{eq:balance}, preserves the wall and keeps the inlet test unchanged. The checker uses
+\[
+ |\delta|\le D_\delta:=
+ \frac{\max_{i=a,b}|\ip{U_i^J}{P_0-P_1}|+\eps\norm{P_0-P_1}_2}
+ {\inf_{[a,b]} b_{11}}
+\]
+with a possibly smaller interval lower denominator. Every action of the correction is priced even though \(\delta\) is never evaluated for an individual design.
+
+\lead{Pointwise tests}
+On the half-square by symmetry, bound each endpoint by its rectangular grid extrema enlarged by
+\[
+ \frac{\pi^2}{16}\sum_{i,j}|p_{ij}|\left(i^2/N_1^2+j^2/N_2^2\right).
+\]
+This follows from the one-dimensional linear interpolation error in each direction, mesh spacing \(1/(2N_k)\) and \(\norm{e_i e_j}_\infty=2\). Both axes and edges are included. Use \((N_1,N_2)=(168,108)\) at the inlet and \((70,45)\) at the outlet. Require a nonnegative inlet minimum. The inlet upper also covers the excess in \eqref{eq:in}.
+
+\lead{Costs of the lift}
+For the transverse gradient replace \(\int p_{11}^2\) by its upper
+\[
+ \int p_{11}^2+D_\delta\left|2\int s p_{11}\right|+D_\delta^2/3.
+\]
+Use \(\norm{P_s}_{L^2(s,D)}+D_\delta\) for the axial derivative. For the endpoint price divided by \(C\), average over \(i=a,b\) the finite integrals \(\int_D U_i^J(P_0^2+P_1^2)\), adding at each end
+\begin{equation}\label{eq:endprice}
+ \eps\sum_{j=0,1}\norm{P_j}_\infty\norm{P_j}_2+
+ 2D_\delta\left(|\ip{U_i^J}{P_1 E}|+2\eps\norm{P_1}_2\right)
+ +D_\delta^2/(8a).
+\end{equation}
+This follows by expanding the endpoint square and using \eqref{eq:eps}, \(\norm E_2=1\) and \(\norm E_\infty=2\). Integrate each affine interpolant squared using the squared endpoint average plus one twelfth of the squared endpoint difference, times the segment length. The normalized derivative on a segment is stored for integration as the change divided by the square root of the segment length.
+
+\newpage
+\subt{Interpolating currents without losing conservation}
+Let \(\norm{\cdot}_{s,D}\) denote the \(L^2\) norm in \(s\) and \(D\), and \(\norm{\cdot}_s\) its analogue in the axial parameter alone. Use \(q_i=U_i^J P_s\) at each aspect endpoint. The exact modified source \(\ut\td P_s\), its section integral, and the moment difference \(M(s)-M(0)\) differ from their provisional interpolants in the respective norms by at most
+\begin{align}
+ e_q&=\eps\left\|\ |w'|+2\sum |p'_{ij}|\ \right\|_s+D_\delta/(8a),\label{eq:q}\\
+ e_m&=\eps\norm{P_s}_{s,D}+D_\delta\sup b_{11},\notag\\
+ e_r&=\eps\norm{P-P_0}_{s,D}+D_\delta\sup b_{11}/\sqrt3.\notag
+\end{align}
+These estimates apply \eqref{eq:eps} first in \(D\), then in \(s\). The factor \(1/\sqrt3\) is the norm of \(s\) on the unit interval. The axial return \eqref{eq:axial} uses \(e_r\).
+
+\lead{Correct the load before interpolation}
+Fix any interior \(t\). At each endpoint \(i\in\{a,b\}\), take the \emph{whole} square Dirichlet current for the source \(q_i+\eta\) in the endpoint metric \(H_i\), with the same residual
+\[
+ \eta=\ut\td P_s-[q_i],\qquad \norm\eta_{s,D}\le e_q .
+\]
+Interpolate these corrected currents in normalized weak coordinates. By linearity their action uses exactly \([q_i+\eta]=\ut\td P_s\) and their wall terms are the corresponding interpolation of corrected conormals. Each source is symmetric. Hence the interpolated current has the required quadrant balance. Its weak action suffices for \eqref{eq:current} even if it is not the minimizing current at \(t\).
+
+Let \(n_i\) bound the norm of the current for \(q_i\), with weight \(i\) on the first component and \(1/i\) on the second. The first eigenvalue at either end is at least \(\Lambda\). Thus the corrected norm at that end is at most \(n_i+e_q/\sqrt{\Lambda}\). For first components \(j_{i1}\) weighted Cauchy gives
+\[
+ t\abs{[j_{i1}]}^2\le t[1/i]\,[i\abs{j_{i1}}^2].
+\]
+The second component has the factor \([i]/t\). Interpolation of the exponential and its reciprocal over the log interval bounds both factors by
+\(F_t=1+(b/a)\Delta^2/8\). Indeed their second derivatives are at most \(b\) and \(1/a\), respectively. The corrected liquid price is bounded by
+\begin{equation}\label{eq:wcauchy}
+ \frac{C^2 F_t}{\kw\ell}\left[\big(n_i+e_q/\sqrt\Lambda\big)^2\right].
+\end{equation}
+The factor multiplies the \emph{whole} squared price. Moving a common allowance inside a root-mean-square after interpolation would in general give the wrong inequality.
+
+\newpage
+\subt{Full liquid energy and conormal tails}\label{sec:gram}
+Here fix an endpoint and suppress its label. The source \(U^J P_s\) is a product of finite series, yet its sine expansion generally has infinitely many terms. Use the first \(m_0=29,\ n_0=19\) odd modes of the two axes. Let \(Q_0\) map the spatial coefficients of \(P_s\), including its constant, to these source modes. For the constant column take the corresponding coefficients of \(U^J\). For all other columns use the product of the two triple-sine integrals
+\[
+ \int_0^1 e_i e_k e_m\dd X
+ =-\frac{\sqrt2}{\pi}\frac{8ikm}
+ {[m^2-(i+k)^2][m^2-(i-k)^2]} .
+\]
+This follows from the product-to-sum identity. Denominators cannot vanish by odd parity. The low-mode energy Gram matrix is \(Q_0^\top K^{-1}Q_0\), where \(K\) is diagonal on the retained indices. Denote by \(N_{\rm low}^2\) its quadratic form on the derivative coefficients integrated over \(s\).
+
+\lead{Complement of the projection}
+For the nonconstant columns the total load Gram matrix is
+\[
+ R_{ij,kl}=\int_D (U^J)^2\, e_i(X_1)e_k(X_1)e_j(X_2)e_l(X_2).
+\]
+To reproduce it, expand \(e_i e_k=\cos(\pi(i-k)X)-\cos(\pi(i+k)X)\). On the signed odd lattice the exponential coefficients are
+\(-\sgn(mn)b_{|m|,|n|}/2\) on the retained square and zero outside. The square of the series is even in each coordinate and one-periodic. Its cosine product moments are the autocorrelations at the two even shifts. Thus the four signed products of cosines give the matrix without numerical quadrature.
+
+Let \(Q_1\) omit the constant column of \(Q_0\). Contract \(R-Q_1^\top Q_1\) with the nonconstant derivative coefficients \(p'\) and add the omitted constant-column norm in triangle form:
+\[
+ T=\left(\int_0^1 (p')^\top(R-Q_1^\top Q_1)p'\dd s\right)^{1/2}
+    +\norm{(1-\Pi_0)U^J}_2\norm{w'}_s .
+\]
+Here \(\Pi_0\) projects onto the retained source modes. Orthogonality of Dirichlet modes and symmetry give a valid unscaled squared price
+\begin{align}
+ n_i^2&=N_{\rm low}^2+T^2/K_{\rm next},\label{eq:nhigh}\\
+ K_{\rm next}&=\pi^2\min\left(\frac{(2m_0+1)^2}{t}+t,\ \frac1t+(2n_0+1)^2t\right).\notag
+\end{align}
+All quantities in \eqref{eq:nhigh} are at the selected endpoint. The correction for the remaining physical load is already included in \eqref{eq:wcauchy}.
+
+\newpage
+\lead{Conormals}
+On the two \(X_2\) walls the low-mode conormal coefficients are
+\[
+ h_m=\sqrt2\pi t\sum_n n q_{mn}/K_{mn}.
+\]
+Exchange the axes and invert \(t\) for the other walls. At fixed tangential index the squared norm of the coefficient row is at most \(\sum_{n\ {\rm odd}}2/(\pi^2n^2)=1/4\). By Parseval the map from a symmetric source to one conormal therefore has norm at most \(1/2\). This estimate passes to the limit from finite series. Convergence of volume gradients and \(L^2\) conormals gives the exact weak identity by testing and taking limits. For each endpoint corrected as in \eqref{eq:wcauchy}, the single-side error is
+\[
+ e_h=(T+e_q)/2 .
+\]
+The corresponding error in the integrated source is at most \(e_m\), since the same residual was added. This argument makes no regularity assumption at a material vertex.
+
+\lead{Strip integration}
+Use the same actual geometry throughout the interpolation. In \eqref{eq:strip} set \(\xi=1/2-x/v\). The primitive of the low conormal is
+\[
+ D_0(\xi)=\sum_{j\ {\rm odd}} W_j\cos(j\pi\xi),\qquad W_j=\sqrt2\,h_j/(\pi j).
+\]
+On \(0\le\xi\le1/2\), the integral of the square of the series is \(\sum W_j^2/4\). Its integrals against \(1\) and \(1/2-\xi\) are the sums weighted by \(\sin(j\pi/2)/(j\pi)\) and \(1/(j\pi)^2\). The end value at zero is \(\sum W_j\). With \(g_*=\gamma av\) use the full primitive \(D_0+m(j_0-g_*(1/2-\xi))\). Its squared norm and squared end value are convex in \(g_*\), so take the larger endpoint bound over the interval for \(g_*\).
+
+By symmetry the half-trace error has norm at most \(e_h/\sqrt2\). Integration from the midpoint to a variable point on a half-interval has operator norm at most its Hilbert--Schmidt norm \(1/(2\sqrt2)\). Cauchy gives an end error at most \(e_h/2\). Thus the additive allowances for the two primitive norms are
+\begin{align*}
+ &e_h/4+e_m\big(|j_0|/\sqrt2+|g_*|/\sqrt{24}\big),\\
+ &e_h/2+e_m\big(|j_0|+|g_*|/2\big).
+\end{align*}
+Charge the direct \(H^2\) term as \(a(\norm{h_{\rm low}}+e_h)^2/(6v)\). Multiply the squared primitive norm by \(v/a\) and the two corner prices as in \eqref{eq:dryprice}. Each exact corrected conormal and moment enters the same linear return construction. The squared costs are convex at fixed geometry, so their endpoint average bounds the actual return cost. The analogous endpoint allowance for the axial primitive is \(e_r\), since integrating the common load correction gives the true residual in \(M(s)-M(0)\).
+
+\newpage
+\subt{Area, orientation and joint corner bounds}\label{sec:corners}
+The smallest area is \(0.55(0.42)=0.231\) and every duct leaves room for at least four others. Hence \(A\le8.64-4(0.231)=7.716\). The shorter side is at least \(0.42\), so \(t\le7.716/0.42^2<44\). The 192 strictly increasing integer cuts in the checker, divided by \(10^6\), cover \(1\) to \(44\) with adjacent ratios below \(1.1\). For each segment test both orientations \(\kappa=w_d/d=t\) and \(1/t\), enclosing
+\begin{equation}\label{eq:area}
+ \max(0.231,0.42^2\kappa_{\min},0.55^2/\kappa_{\max})
+ \le A\le\min(7.716,1.44\kappa_{\max}).
+\end{equation}
+Round area limits outward in millionths of a square millimetre. From lower integer \(x\) advance to \(\lfloor1.032x\rfloor\), stopping at the upper limit. Retain equality as a degenerate interval and skip empty intervals. Endpoints touch. These rules generate 235 nonempty segment-orientation blocks and 10,655 boxes. The two orientations can have different metal costs.
+
+\lead{Common weights}
+On each box freeze the proposed field and split fraction. In \(\log t\), the perimeter multiplier \(2(\sqrt t+1/\sqrt t)\) and \(K_{ij}\) are convex. Equations~\eqref{eq:interpG}--\eqref{eq:nhigh} and the strip estimates use the same endpoint weights. Bound strip dimensions over the box using \(w_d=\sqrt{A\kappa}\), \(d=\sqrt{A/\kappa}\). For the axial return, one quadrant has the lower bound
+\begin{align*}
+ S_{\rm top}&\ge 0.3b+\tfrac12\sqrt A\inf_\kappa(b/\sqrt\kappa+0.3\sqrt\kappa),\\
+ S_{\rm bottom}&\ge1.55b-A/2+\tfrac12\sqrt A\inf_\kappa(1.55\sqrt\kappa-b/\sqrt\kappa),
+\end{align*}
+where \(b=0.225\) mm. Use interval lower coefficients for the infima. Both coefficients are positive and these concave functions of area are positive at both endpoints, as checked on every box. The ratio \(A^4/S_{\rm lower}(A)\) is convex because \(x^2/y\) is convex for \(y>0\), increasing in nonnegative \(x=A^2\) and decreasing in \(y\). Majorize \(\sqrt A\) in the perimeter by its tangent at the box midpoint. All other area powers are \(1,A,A^2,A^4\) with nonnegative cost coefficients.
+
+Thus at any actual section, \(G_i\) and \(E_i(p)\) are bounded above by \emph{the same convex combination} of four joint corner entries,
+\[
+ (G^+,\ e_0+p e_1+p^2 e_2).
+\]
+Each coefficient and \(G^+\) is rounded up to a multiple of \(10^{-11}\). The separate lower \(G^-\) is rounded down. For a lower bound use area monotonicity of \(A^2\), never its secant as a minorant. All rows retain the area coordinate exactly.
+
+\newpage
+\subt{A finite proof for all counts and pressures}\label{sec:price}
+Dividing the hydraulic bounds by \(A\) or \(A^2\) before taking extrema, \eqref{eq:interpG} and monotonicity in area show that the corner checks
+\begin{equation}\label{eq:ratioG}
+ G_i/A\ge0.00782,\qquad G_i/A^2\le0.03515
+\end{equation}
+hold throughout. In particular \(r_p\le\Ghi/(0.00782\cdot8.64)<4.7\). For a box with area endpoints \(A_-,A_+\), any design containing a section from this box satisfies \(L_G\le G_\Sigma\le U_G\), with
+\begin{align*}
+ L_G&=\min G^-+0.00782(8.64-A_+),\\
+ U_G&=\max G^++0.03515\{(8.64-A_--0.693)^2+3(0.231)^2\}.
+\end{align*}
+The upper follows by merging the other sections down to four if necessary, which increases the sum of squares. Among four, move all excess area to one. The other three retain \(0.231\) each. The resulting bound may overestimate accessible conductance, which is safe here.
+
+For a pressure interval \([p_-,p_+]\) in the list of 56 adjoining intervals beginning at zero, retain all boxes whose outward power ranges
+\[
+ 10^{-3}\left[\left\lfloor\frac{1000\Glo}{U_G}\right\rfloor,
+                \left\lceil\frac{1000\Ghi}{L_G}\right\rceil\right]
+\]
+intersect it, including equality. Each listed pair \(d_p,c_p'\ge0\) is an arbitrary choice of two rational slopes in units of \(10^{-8}\). Compute the exact maximum over every retained corner
+\begin{equation}\label{eq:dual}
+ b_p=\max\{e_0+p_+e_1+p_+^2e_2+c_p'G^+-d_p A\}.
+\end{equation}
+Since the weights preserve area, all retained sections satisfy \(E_i(r_p)+c_p'G_i\le d_p A_i+b_p\). Positivity of the credit and \(G_\Sigma\ge\Glo/p_+\) therefore yield
+\begin{equation}\label{eq:den}
+ p_s+\sum_i E_i(r_p)\le p_s+8.64d_p+N b_p-c_p'\Glo/p_+=:D_N.
+\end{equation}
+The price \(b_p\) may have either sign. Check \(D_N>0\) for each \(N=5,\ldots,14\), substitute in \eqref{eq:master} with \eqref{eq:floor}, then minimize over those ten integers and every preceding pressure interval including the current one. The output is a lower bound at a \emph{closed cap}. The finite step does not require the slopes to be optimal. The witness used for a single box need not come from a candidate design. No finite grid of placements has been substituted for the allowed positions.
